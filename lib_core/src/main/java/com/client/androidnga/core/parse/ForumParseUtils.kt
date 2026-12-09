@@ -36,13 +36,24 @@ object ForumParsekUtils {
             return "已加载到最后一页"
         } else {
             try {
-                var obj = JSON.parse(js) as JSONObject
-                obj = obj.get("data") as JSONObject
-                obj = obj.get("__MESSAGE") as JSONObject
-                return obj.getString("1")
+                val root = JSON.parseObject(js)
+                val error = root.getJSONObject("error")
+                if (error != null) {
+                    val message = error.getString("0")
+                    if (!message.isNullOrBlank()) return message
+                }
+                val data = root.getJSONObject("data")
+                if (data != null) {
+                    val message = data.getJSONObject("__MESSAGE")
+                    if (message != null) {
+                        val text = message.getString("1")
+                        if (!text.isNullOrBlank()) return text
+                    }
+                }
             } catch (e: java.lang.Exception) {
                 return null
             }
         }
+        return null
     }
 }

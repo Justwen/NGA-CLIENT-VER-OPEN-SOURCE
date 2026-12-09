@@ -4,7 +4,7 @@
     <PreferenceCategory android:title="通用设置">
 
         <ListSummaryPreference
-            android:defaultValue="1"
+            android:defaultValue="4"
             android:dialogTitle="@string/setting_nga_domain"
             android:entries="@array/nga_domain"
             android:entryValues="@array/nga_domain_value"

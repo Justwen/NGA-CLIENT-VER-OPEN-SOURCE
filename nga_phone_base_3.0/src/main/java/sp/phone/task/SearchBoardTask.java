@@ -5,6 +5,7 @@ import com.alibaba.fastjson2.JSONObject;
 import com.justwen.androidnga.base.network.retrofit.RetrofitHelper;
 
 import gov.anzong.androidnga.activity.compose.board.ForumBoardViewModel;
+import gov.anzong.androidnga.common.util.ForumUtils;
 import gov.anzong.androidnga.core.board.data.BoardEntity;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -21,7 +22,7 @@ public class SearchBoardTask {
     public static void execute(String boardName, OnSimpleHttpCallBack<BoardEntity> callBack) {
         RetrofitHelper.getInstance()
                 .getService()
-                .get("http://bbs.nga.cn/forum.php?&__output=8&key=" + StringUtils.encodeUrl(boardName, "gbk"))
+                .get(ForumUtils.getAvailableDomain() + "/forum.php?&__output=8&key=" + StringUtils.encodeUrl(boardName, "gbk"))
                 .subscribeOn(Schedulers.io())
                 .observeOn(Schedulers.io())
                 .map(s -> {

@@ -52,6 +52,8 @@ public interface ArticleListContract {
 
         void showPostCommentDialog(String prefix, Bundle bundle);
 
+        /** 点赞/踩成功后，用服务端返回的变动值与最终状态更新评分并刷新列表 */
+        void updateSupportScore(int pid, int delta, int finalVote);
     }
 
     interface Model {
