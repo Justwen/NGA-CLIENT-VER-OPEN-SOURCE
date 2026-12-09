@@ -2,9 +2,11 @@ package sp.phone.ui.adapter;
 
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Color;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.SparseIntArray;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -67,6 +69,9 @@ public class ArticleListAdapter extends RecyclerView.Adapter<ArticleListAdapter.
     private LayoutInflater mLayoutInflater;
 
     private ThemeManager mThemeManager = ThemeManager.getInstance();
+
+    /** 记录当前用户每个楼层的赞踩状态：pid -> 1(赞) / -1(踩) */
+    private final SparseIntArray mVoteStates = new SparseIntArray();
 
     private LocalWebView[] mLocalWebViews = new LocalWebView[20];
 
@@ -277,6 +282,38 @@ public class ArticleListAdapter extends RecyclerView.Adapter<ArticleListAdapter.
 
     public void setData(ThreadInfo data) {
         mData = data;
+        mVoteStates.clear();
+    }
+
+    /**
+     * 点赞/踩成功后用服务端返回的权威数据更新楼层评分与按钮状态。
+     * @param delta 赞数变动值（score 增量）
+     * @param finalVote 操作后最终状态：1=赞、-1=踩、0=取消（清除高亮）
+     */
+    public void updateScore(int pid, int delta, int finalVote) {
+        if (mData == null || mData.postInfoList == null) {
+            return;
+        }
+        for (ThreadPostInfo row : mData.postInfoList) {
+            if (row != null && row.pid == pid) {
+                row.score += delta;
+                if (finalVote == 0) {
+                    mVoteStates.delete(pid);
+                } else {
+                    mVoteStates.put(pid, finalVote);
+                }
+                notifyDataSetChanged();
+                return;
+            }
+        }
+    }
+
+    /** 根据赞踩状态给按钮着色：已赞/已踩用主题强调色高亮，未操作用默认色 */
+    private void bindVoteState(ArticleViewHolder holder, ThreadPostInfo row) {
+        int state = mVoteStates.get(row.pid);
+        int accentColor = mThemeManager.getAccentColor(mContext);
+        holder.supportBtn.setColorFilter(state == 1 ? accentColor : Color.GRAY);
+        holder.opposeBtn.setColorFilter(state == -1 ? accentColor : Color.GRAY);
     }
 
     public void setSupportListener(View.OnClickListener listener) {
@@ -339,6 +376,7 @@ public class ArticleListAdapter extends RecyclerView.Adapter<ArticleListAdapter.
 
         holder.supportBtn.setTag(row);
         holder.opposeBtn.setTag(row);
+        bindVoteState(holder, row);
         holder.replyBtn.setTag(row);
         holder.nickNameTV.setTag(row);
         holder.menuIv.setTag(row);

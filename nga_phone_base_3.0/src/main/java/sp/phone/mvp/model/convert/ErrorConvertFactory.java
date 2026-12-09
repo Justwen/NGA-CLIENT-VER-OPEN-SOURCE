@@ -3,7 +3,7 @@ package sp.phone.mvp.model.convert;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 
-import java.net.UnknownHostException;
+import java.io.IOException;
 
 import gov.anzong.androidnga.R;
 import gov.anzong.androidnga.base.util.ContextUtils;
@@ -14,32 +14,46 @@ import gov.anzong.androidnga.base.util.ContextUtils;
 public class ErrorConvertFactory {
 
     public static String getErrorMessage(String js) {
-        if (js.isEmpty()) {
+        if (js == null || js.isEmpty()) {
             return ContextUtils.getString(R.string.network_error);
-        } else if (js.contains("未登录")) {
-            return "请重新登录";
-        } else if (js.contains("无此页")) {
-            return ContextUtils.getString(R.string.last_page_prompt);
-        } else {
-            try {
-                JSONObject obj = (JSONObject) JSON.parse(js);
-                obj = (JSONObject) obj.get("data");
-                obj = (JSONObject) obj.get("__MESSAGE");
-                return obj.getString("1");
-            } catch (Exception e) {
-                return null;
-            }
         }
+        if (js.contains("未登录")) {
+            return "请重新登录";
+        }
+        if (js.contains("无此页")) {
+            return ContextUtils.getString(R.string.last_page_prompt);
+        }
+        try {
+            JSONObject root = JSON.parseObject(js);
+            JSONObject error = root.getJSONObject("error");
+            if (error != null) {
+                String message = error.getString("0");
+                if (message != null && !message.trim().isEmpty()) {
+                    return message;
+                }
+            }
+            JSONObject data = root.getJSONObject("data");
+            if (data != null) {
+                JSONObject message = data.getJSONObject("__MESSAGE");
+                if (message != null) {
+                    String text = message.getString("1");
+                    if (text != null && !text.trim().isEmpty()) {
+                        return text;
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return null;
     }
 
     public static String getErrorMessage(Throwable throwable) {
-        String error;
-        if (throwable instanceof UnknownHostException) {
-            error = ContextUtils.getString(R.string.network_error);
-        } else {
-            error = throwable.getMessage();
+        if (throwable instanceof IOException) {
+            return ContextUtils.getString(R.string.network_error);
         }
-        return error;
+        return throwable.getMessage() == null
+                ? ContextUtils.getString(R.string.network_error)
+                : throwable.getMessage();
     }
 
 }

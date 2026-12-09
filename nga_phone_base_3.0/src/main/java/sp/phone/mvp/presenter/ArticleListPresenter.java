@@ -255,7 +255,12 @@ public class ArticleListPresenter extends BasePresenter<ArticleListFragment, Art
         if (mLikeTask == null) {
             mLikeTask = new LikeTask();
         }
-        mLikeTask.execute(tid, pid, LikeTask.SUPPORT, ToastUtils::success);
+        mLikeTask.execute(tid, pid, LikeTask.SUPPORT, (message, success, delta, finalVote) -> {
+            ToastUtils.success(message);
+            if (success && mBaseView != null) {
+                mBaseView.updateSupportScore(pid, delta, finalVote);
+            }
+        });
     }
 
     @Override
@@ -263,7 +268,12 @@ public class ArticleListPresenter extends BasePresenter<ArticleListFragment, Art
         if (mLikeTask == null) {
             mLikeTask = new LikeTask();
         }
-        mLikeTask.execute(tid, pid, LikeTask.OPPOSE, ToastUtils::success);
+        mLikeTask.execute(tid, pid, LikeTask.OPPOSE, (message, success, delta, finalVote) -> {
+            ToastUtils.success(message);
+            if (success && mBaseView != null) {
+                mBaseView.updateSupportScore(pid, delta, finalVote);
+            }
+        });
     }
 
     @Override

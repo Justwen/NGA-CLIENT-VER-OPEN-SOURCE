@@ -31,7 +31,7 @@ class LoginActivity : BaseComposeActivity() {
 
     @Composable
     override fun ContentView() {
-        LoginWebView(url = LoginViewModel.URL_LOGIN, onLoginCallback = {
+        LoginWebView(url = LoginViewModel.getLoginUrl(), onLoginCallback = {
             if (viewModel.checkLoginResult(it)) {
                 setResult(RESULT_OK)
             }

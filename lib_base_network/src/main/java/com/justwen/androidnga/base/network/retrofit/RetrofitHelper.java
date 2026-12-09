@@ -33,6 +33,8 @@ public class RetrofitHelper {
 
     private static final String URL_NGA_BASE_CC = "https://bbs.ngacn.cc/";
 
+    public static final String NGA_USER_AGENT = "Nga_Official/80024(Android12)";
+
     private String mBaseUrl;
 
     private String mUserAgent = "";
@@ -112,7 +114,8 @@ public class RetrofitHelper {
             Request request = original.newBuilder()
                     .header("Cookie", cookie)
                     .header("User-Agent", mUserAgent)
-                    .header("X-User-Agent", "Nga_Official")
+                    .header("X-User-Agent", NGA_USER_AGENT)
+                    .header("Referer", mBaseUrl)
                     .method(original.method(), original.body())
                     .build();
             return chain.proceed(request);

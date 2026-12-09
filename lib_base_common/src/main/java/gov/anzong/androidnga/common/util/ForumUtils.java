@@ -15,14 +15,20 @@ public class ForumUtils {
     public static String getAvailableDomain() {
         Context context = ContextUtils.getContext();
         SharedPreferences sp = context.getSharedPreferences(PreferenceKey.PERFERENCE, Context.MODE_PRIVATE);
-        int index = Integer.parseInt(sp.getString(PreferenceKey.KEY_NGA_DOMAIN, "1"));
+        int index = Integer.parseInt(sp.getString(PreferenceKey.KEY_NGA_DOMAIN, "4"));
+        if (index < 0 || index >= context.getResources().getStringArray(R.array.nga_domain).length) {
+            index = 4;
+        }
         return context.getResources().getStringArray(R.array.nga_domain)[index];
     }
 
     public static String getAvailableDomainNoHttp() {
         Context context = ContextUtils.getContext();
         SharedPreferences sp = context.getSharedPreferences(PreferenceKey.PERFERENCE, Context.MODE_PRIVATE);
-        int index = Integer.parseInt(sp.getString(PreferenceKey.KEY_NGA_DOMAIN, "1"));
+        int index = Integer.parseInt(sp.getString(PreferenceKey.KEY_NGA_DOMAIN, "4"));
+        if (index < 0 || index >= context.getResources().getStringArray(R.array.nga_domain_no_http).length) {
+            index = 4;
+        }
         return context.getResources().getStringArray(R.array.nga_domain_no_http)[index];
     }
 

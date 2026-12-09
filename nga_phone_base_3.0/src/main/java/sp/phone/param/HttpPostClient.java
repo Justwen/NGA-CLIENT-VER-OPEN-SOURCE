@@ -5,6 +5,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 import com.justwen.androidnga.base.network.retrofit.RetrofitHelper;
+import gov.anzong.androidnga.common.util.ForumUtils;
 import gov.anzong.androidnga.common.util.NLog;
 
 public class HttpPostClient {
@@ -48,6 +49,8 @@ public class HttpPostClient {
             conn.setInstanceFollowRedirects(false);
 
             conn.setRequestProperty("User-Agent", RetrofitHelper.getInstance().getUserAgent());
+            conn.setRequestProperty("X-User-Agent", RetrofitHelper.NGA_USER_AGENT);
+            conn.setRequestProperty("Referer", ForumUtils.getAvailableDomain() + "/");
             conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
             conn.setRequestProperty("Content-Length", String.valueOf(body.length()));
             conn.setRequestProperty("Accept-Charset", "GBK");
@@ -57,7 +60,7 @@ public class HttpPostClient {
             conn.connect();
 
             OutputStreamWriter out = new OutputStreamWriter(conn
-                    .getOutputStream());
+                    .getOutputStream(), "UTF-8");
             out.write(body);
             out.flush();
             out.close();

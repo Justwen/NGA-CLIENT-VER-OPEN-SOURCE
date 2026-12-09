@@ -3,6 +3,7 @@ package sp.phone.task;
 import com.trello.rxlifecycle2.LifecycleProvider;
 import com.trello.rxlifecycle2.android.FragmentEvent;
 
+import gov.anzong.androidnga.common.util.ForumUtils;
 import gov.anzong.androidnga.http.OnHttpCallBack;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.annotations.NonNull;
@@ -85,9 +86,9 @@ public class SubscribeSubBoardTask {
         String fid = type == 1 ? subBoard.getTidStr() : String.valueOf(subBoard.getFid());
         String url;
         if (!isSubscribe) {
-            url = String.format("http://bbs.ngacn.cc/nuke.php?__lib=user_option&__act=set&raw=3&type=%s&__output=8&fid=%s&%s=%s", type, parentFid, action, fid);
+            url = String.format(ForumUtils.getAvailableDomain() + "/nuke.php?__lib=user_option&__act=set&raw=3&type=%s&__output=8&fid=%s&%s=%s", type, parentFid, action, fid);
         } else {
-            url = String.format("http://bbs.ngacn.cc/nuke.php?__lib=user_option&__act=set&raw=3&type=%s&__output=8&fid=%s&%s=%s", type, parentFid, action, fid);
+            url = String.format(ForumUtils.getAvailableDomain() + "/nuke.php?__lib=user_option&__act=set&raw=3&type=%s&__output=8&fid=%s&%s=%s", type, parentFid, action, fid);
         }
         return url;
     }

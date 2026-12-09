@@ -3,6 +3,7 @@ package com.justwent.androidnga.bu.login
 import android.webkit.CookieManager
 import androidx.lifecycle.ViewModel
 import com.justwent.androidnga.bu.UserManager
+import gov.anzong.androidnga.common.util.ForumUtils
 import java.io.UnsupportedEncodingException
 import java.net.URLDecoder
 
@@ -10,9 +11,10 @@ class LoginViewModel : ViewModel() {
 
     companion object {
 
-        const val URL_LOGIN = "https://ngabbs.com/nuke.php?__lib=login&__act=account&login"
-
         const val LOGIN_SUCCESS_MSG = "登录成功 是否返回首页"
+
+        fun getLoginUrl(): String =
+            ForumUtils.getAvailableDomain() + "/nuke.php?__lib=login&__act=account&login"
 
         const val TAG_UID: String = "ngaPassportUid"
 
@@ -23,10 +25,10 @@ class LoginViewModel : ViewModel() {
 
     private var loginResult: Boolean = false
 
-    var currentUrl: String = URL_LOGIN
+    var currentUrl: String = getLoginUrl()
 
     fun checkLoginResult(result: Pair<String, String>): Boolean {
-        if (result.first == URL_LOGIN && result.second.contains(LOGIN_SUCCESS_MSG)) {
+        if (result.first.startsWith(ForumUtils.getAvailableDomain()) && result.second.contains(LOGIN_SUCCESS_MSG)) {
             loginResult = checkLoginResult(result.first)
         }
         return loginResult

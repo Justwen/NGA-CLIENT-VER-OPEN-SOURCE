@@ -309,6 +309,13 @@ public class ArticleListFragment extends BaseMvpFragment<ArticleListPresenter> i
     }
 
     @Override
+    public void updateSupportScore(int pid, int delta, int finalVote) {
+        if (mArticleAdapter != null) {
+            mArticleAdapter.updateScore(pid, delta, finalVote);
+        }
+    }
+
+    @Override
     public void startPostActivity(Intent intent) {
         if (!StringUtils.isEmpty(UserManagerImpl.getInstance().getUserName())) {// 登入了才能发
             intent.setClass(getActivity(), PhoneConfiguration.getInstance().postActivityClass);

@@ -28,6 +28,7 @@ import java.net.HttpURLConnection;
 import java.util.HashSet;
 
 import gov.anzong.androidnga.R;
+import gov.anzong.androidnga.common.util.ForumUtils;
 import gov.anzong.androidnga.util.ToastUtils;
 import sp.phone.common.PhoneConfiguration;
 import sp.phone.common.UserManagerImpl;
@@ -59,7 +60,7 @@ public class AvatarPostActivity extends BaseActivity implements
     private ImageView avatarImage;
     private Button selectpic_button, submit_button;
     private Bitmap resultbitmap;
-    private String REPLY_URL = "http://nga.178.com/nuke.php?";
+    private String REPLY_URL = ForumUtils.getAvailableDomain() + "/nuke.php?";
     private View v;
     private boolean loading;
     private AvatarFileUploadTask uploadTask = null;
